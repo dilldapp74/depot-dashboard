@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Vor jedem Push ausführen. Bricht ab, wenn Depotdaten oder Geheimnisse im Repo landen würden.
+# Vor jedem Push ausführen. Bricht ab, wenn private Daten oder Geheimnisse im Repo landen würden.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
 failed=0
 
-# Persönliche Depotdaten (die Beispieldatei ist erlaubt)
+# Alte lokale Dateien mit privaten Daten
 private=$(git ls-files --cached | grep -E '(^|/)(holdings|alerts)\.json$' || true)
 if [ -n "$private" ]; then
-    echo "FEHLER: Persönliche Depotdaten im Repo: $private"
+    echo "FEHLER: Private Daten im Repo: $private"
     failed=1
 fi
 
@@ -46,4 +46,4 @@ fi
 if [ "$failed" -ne 0 ]; then
     exit 1
 fi
-echo "Keine Depotdaten oder Geheimnisse gefunden."
+echo "Keine privaten Daten oder Geheimnisse gefunden."

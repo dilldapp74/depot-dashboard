@@ -16,7 +16,7 @@ export type Einstellungen = {
   krypto_satz: number;                   // % persönlicher Steuersatz für Krypto innerhalb der Haltefrist
   krypto_freigrenze: number;             // € je Jahr: darunter bleiben private Veräußerungsgewinne steuerfrei
   teilfreistellung_etf: number;          // % steuerfreier Anteil bei Aktien-ETFs
-  pauschbetrag: number;                  // € Sparer-Pauschbetrag (0 = bei echten Depots schon genutzt)
+  pauschbetrag: number;                  // € Sparer-Pauschbetrag (0 = anderweitig schon ausgeschöpft)
 };
 
 export const STANDARD_EINSTELLUNGEN: Einstellungen = {

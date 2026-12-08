@@ -1,8 +1,8 @@
 // Service Worker: macht das Dashboard installierbar, offline startbar und empfängt Push-Mitteilungen.
 // Strategie (wie im Kanban-Board): immer zuerst aus dem Netz laden, damit Updates und
-// aktuelle Kurse sofort ankommen; ohne Verbindung die zuletzt gespeicherte Fassung zeigen.
+// aktuelle Stände sofort ankommen; ohne Verbindung die zuletzt gespeicherte Fassung zeigen.
 
-const CACHE = 'depot-v12';
+const CACHE = 'depot-v13';
 
 const DATEIEN = [
   './',
@@ -19,9 +19,7 @@ const DATEIEN = [
 ];
 const CDNS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
-// Lokale Fassung (server.py): diese Daten als „letzter Stand“ merken (bleiben nur auf diesem Gerät).
 // Supabase-Anfragen gehen an *.supabase.co und werden nie zwischengespeichert.
-const DATEN = ['/api/portfolio', '/api/alerts'];
 
 self.addEventListener('install', ereignis => {
   ereignis.waitUntil(caches.open(CACHE).then(c => c.addAll(DATEIEN)));
@@ -43,9 +41,7 @@ self.addEventListener('fetch', ereignis => {
 
   const eigene = url.origin === self.location.origin;
   const cdn = CDNS.includes(url.hostname);
-  const istDaten = eigene && DATEN.some(d => url.pathname.endsWith(d));
-  // Andere API-Aufrufe (z. B. Bearbeiten-Dialog) nie aus dem Cache bedienen
-  if (!(cdn || (eigene && (!url.pathname.includes('/api/') || istDaten)))) return;
+  if (!(cdn || eigene)) return;
 
   // Eigene Dateien immer beim Server nachfragen (cache: 'no-cache'): GitHub Pages erlaubt dem Browser sonst,
   // bis zu 10 Minuten eine alte Fassung zu verwenden. Unverändertes kommt per ETag als kurze 304-Antwort zurück.
@@ -58,15 +54,7 @@ self.addEventListener('fetch', ereignis => {
         }
         return antwort;
       })
-      .catch(async () => {
-        const gespeichert = await caches.match(anfrage, { ignoreSearch: true });
-        if (!gespeichert) return Response.error();
-        if (!istDaten) return gespeichert;
-        // Markieren, dass das ein alter Stand ist – das Dashboard zeigt dann einen Hinweis
-        const kopf = new Headers(gespeichert.headers);
-        kopf.set('X-Offline', '1');
-        return new Response(await gespeichert.blob(), { status: 200, headers: kopf });
-      })
+      .catch(async () => (await caches.match(anfrage, { ignoreSearch: true })) || Response.error())
   );
 });
 
@@ -77,11 +65,11 @@ self.addEventListener('push', ereignis => {
   try {
     nachricht = ereignis.data ? ereignis.data.json() : {};
   } catch (e) { /* kein gültiges JSON – Standardtext zeigen */ }
-  ereignis.waitUntil(self.registration.showNotification(nachricht.titel || 'Depot-Alert', {
+  ereignis.waitUntil(self.registration.showNotification(nachricht.titel || 'Handelsautomat', {
     body: nachricht.text || '',
     icon: 'icons/icon-192.png',
     badge: 'icons/favicon-32.png',
-    tag: nachricht.tag,           // gleicher Alert: alte Nachricht wird ersetzt statt gestapelt
+    tag: nachricht.tag,           // gleiches Thema: alte Nachricht wird ersetzt statt gestapelt
     data: { url: './' }
   }));
 });

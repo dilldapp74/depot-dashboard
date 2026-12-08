@@ -1,9 +1,9 @@
-# Persönliche Depotdaten – niemals ins Repo
+# Alte lokale Dateien mit privaten Daten – niemals ins Repo (Schutz, falls sie noch irgendwo liegen)
 holdings.json
 alerts.json
 *.tmp
 
-# Geheimnisse (für spätere Broker-/API-Schlüssel)
+# Geheimnisse (für spätere API-Schlüssel)
 .env
 .env.*
 !.env.example

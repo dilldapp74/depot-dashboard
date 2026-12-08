@@ -1,41 +1,34 @@
-# Depot-Dashboard online – Einrichtung mit Supabase
+# Handelsautomat – Einrichtung mit Supabase
 
-Danach läuft das Dashboard auf Mac und Android als App, die Alerts werden rund um die Uhr
-alle 5 Minuten geprüft und kommen als Push-Mitteilung – ohne dass der Mac an sein muss.
-Alles im kostenlosen Tarif.
+Der Automat läuft damit rund um die Uhr in der Cloud, die App auf Mac und Android – im kostenlosen Tarif.
 
 **Projekt:** `depot` (ID `ulxfxsirinucxxprlwjd`, Region Frankfurt) im Konto von dilldapp74.
 
-## Erledigt (per Supabase-Connector bzw. Browser)
-- [x] Projekt `depot` in Frankfurt angelegt
-- [x] Datenbank: `supabase/schema.sql` (Tabellen, Zugriffsregeln, Standard-Alerts, Cron-Geheimnis im Vault)
-- [x] Edge Function `depot` deployt, „Verify JWT“ aus (prüft selbst)
-- [x] Cron `depot-alerts` alle 5 Minuten (liest das Geheimnis aus dem Vault)
-- [x] Registrierung neuer Konten abgeschaltet
-- [x] Site URL: `https://dilldapp74.github.io/depot-dashboard/`
-- [x] `config.js` mit Project URL und Publishable Key
+## Einmalig: Umstellung auf „nur Automat“
+Reihenfolge einhalten:
+1. Änderung nach `main` übernehmen (GitHub Pages liefert die neue App aus).
+2. Edge Function `depot` neu deployen (`index.ts`, `handel.ts`, `universum.ts`; die alte `bestand.ts` entfällt).
+3. `supabase/aufraeumen.sql` ausführen. **Löscht die alten Tabellen samt Inhalt unwiderruflich.**
+
+## Eingerichtet
+- Projekt in Frankfurt, Datenbank aus `schema.sql`, `spieldepot.sql`, `automat.sql`
+- Edge Function `depot`, „Verify JWT“ aus (prüft selbst)
+- Cron `depot-alerts` alle 5 Minuten (liest das Geheimnis aus dem Vault; der Name ist historisch)
+- Registrierung neuer Konten abgeschaltet, Site URL `https://dilldapp74.github.io/depot-dashboard/`
+- `config.js` mit Project URL und Publishable Key
 
 ## Nur du (Passwörter und geheime Schlüssel gibt Claude nicht ein)
-1. **Konto anlegen:** Authentication → Users → **Add user → Create new user**: deine E-Mail,
-   ein Passwort, **Auto Confirm User** anhaken. Die zwei Standard-Alerts entstehen dabei automatisch.
-2. **Push-Schlüssel hinterlegen:** Edge Functions → **Secrets** → Add new secret:
-   Name `VAPID_PRIVATE_KEY`, Wert aus `.secrets/supabase-geheimnisse.txt` (nur auf deinem Mac).
+1. **Konto anlegen:** Authentication → Users → **Add user → Create new user**, **Auto Confirm User** anhaken.
+2. **Push-Schlüssel hinterlegen:** Edge Functions → **Secrets** → Name `VAPID_PRIVATE_KEY`,
+   Wert aus `.secrets/supabase-geheimnisse.txt` (nur auf deinem Mac).
 
-## Optional: echte Recherchen statt Demo-Modus
+## Optional: echte Kaufprüfungen statt Demo-Modus
 1. Auf https://platform.claude.com einen API-Schlüssel anlegen und etwas Guthaben aufladen
-   (getrennt vom Claude-Abo; geschätzt 0,15–0,25 € je Recherche, gedeckelt auf 5 € im Monat).
+   (getrennt vom Claude-Abo; die Prüfungen sind auf 5 € im Monat gedeckelt).
 2. Supabase → Edge Functions → **Secrets** → Name `ANTHROPIC_API_KEY`, Wert = der Schlüssel.
-   Ab dem nächsten Tagesbewegungs-Alert recherchiert Claude automatisch.
-
-## Danach (macht Claude)
-- Positionen aus der lokalen `holdings.json` in die Datenbank übertragen
-- Repo öffentlich schalten und GitHub Pages aktivieren
 
 ## Auf den Geräten
-- **Android (Chrome):** `https://dilldapp74.github.io/depot-dashboard/` öffnen → ⋮ → **App installieren**,
-  anmelden, unter Alerts **Push aktivieren**.
-- **Mac:** dieselbe Adresse in Chrome → Installieren-Symbol in der Adressleiste (oder Safari → Ablage →
-  **Zum Dock hinzufügen**), anmelden, **Push aktivieren**.
+App öffnen, installieren, anmelden und unter ⚙ **Push aktivieren**.
 
 ## Prüfen und Fehlersuche
 - **Cron-Läufe:** Integrations → Cron → Jobs → `depot-alerts` → History
@@ -51,8 +44,8 @@ Alles im kostenlosen Tarif.
   Antwort `yahoo: "erreichbar"` = Kurse kommen an, `push: true` = Push-Schlüssel ist gesetzt.
 
 ## Neu aufsetzen (anderes Projekt)
-1. Neues Projekt, dann `supabase/schema.sql` im SQL Editor ausführen.
-2. `supabase/functions/depot/index.ts` als Edge Function `depot` deployen, „Verify JWT“ aus.
+1. Neues Projekt, dann im SQL Editor nacheinander `supabase/schema.sql`, `spieldepot.sql`, `automat.sql`.
+2. `supabase/functions/depot/` als Edge Function `depot` deployen, „Verify JWT“ aus.
 3. Cron-Block am Ende von `schema.sql` mit der neuen Projekt-ID ausführen.
 4. Registrierung abschalten, Site URL setzen, `config.js` anpassen, Schritte „Nur du“.
 
@@ -60,4 +53,3 @@ Alles im kostenlosen Tarif.
 - Kostenlose Supabase-Projekte werden nach etwa einer Woche ohne Nutzung pausiert. Im Dashboard
   lassen sie sich mit einem Klick wieder starten.
 - **Abmelden** in der App schaltet Push auf diesem Gerät ab und löscht den gespeicherten Stand dort.
-- Lokale Fassung (`python3 server.py`, nur dieser Mac): in `config.js` `SUPABASE_URL` leeren.
