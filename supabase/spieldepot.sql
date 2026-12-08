@@ -1,4 +1,4 @@
--- Depot-Dashboard – Spieldepot (Paper-Trading), Ergänzung zu schema.sql
+-- Handelsautomat – Spieldepot (Paper-Trading), Ergänzung zu schema.sql
 -- Wiederholbar. Im SQL Editor ausführen (oder als Migration einspielen).
 --
 -- Grundsatz: Orders bucht nur die Edge Function "depot" über sim_buchen() – mit dem Kurs, den sie selbst

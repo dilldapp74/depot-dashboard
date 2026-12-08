@@ -1,9 +1,8 @@
-// Handelsautomat – Anzeige des Automat-Depots (nur Online-Fassung mit Supabase).
+// Handelsautomat – Anzeige des Automat-Depots.
 // Gehandelt wird ausschließlich in der Edge Function (Cron); hier wird nur angezeigt und angehalten/fortgesetzt.
 // Nutzt die Hilfsfunktionen aus index.html (eur, num, pct, signed, cls, qty, priceFmt, esc, css).
 
 (function () {
-  if (API.modus !== 'supabase') return;
   const $ = id => document.getElementById(id);
   let bot = null, chart = null, timer = null;
 
@@ -12,7 +11,7 @@
   const zeit = t => new Date(t).toLocaleString('de-DE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
   const aktiv = () => document.body.classList.contains('v-bot') && !document.body.classList.contains('abgemeldet');
 
-  // von spiel.js aufgerufen, wenn der Reiter „Automat“ gewählt wird
+  // aufgerufen, wenn der Reiter „Automat“ gewählt wird (index.html)
   window.automatZeigen = () => {
     laden();
     if (!timer) timer = setInterval(() => { if (aktiv()) laden(); }, 60000);
@@ -20,13 +19,25 @@
   $('refresh').addEventListener('click', () => { if (aktiv()) laden(); });
   sb.auth.onAuthStateChange((_e, session) => { if (session && aktiv()) setTimeout(laden, 0); });
 
+  // Der letzte Stand bleibt auf dem Gerät, damit die App auch ohne Verbindung etwas zeigt
   async function laden() {
     if (document.body.classList.contains('abgemeldet')) return;
     $('b-stamp').textContent = 'Lade …';
-    try { bot = await API.botStatus(); }
-    catch (e) { $('b-stamp').textContent = 'Fehler: ' + e.message; return; }
+    let offline = false;
+    try {
+      bot = await API.botStatus();
+      localSet('botStand', JSON.stringify(bot));
+    } catch (e) {
+      try { bot = JSON.parse(localGet('botStand')); } catch (_) { bot = null; }
+      offline = true;
+      if (!bot) { $('b-stamp').textContent = 'Fehler: ' + e.message; return; }
+    }
+    $('offline').classList.toggle('on', offline);
     $('b-leer').hidden = !!bot.depot; $('b-inhalt').hidden = !bot.depot;
-    if (bot.depot) zeichnen();
+    if (!bot.depot) return;
+    zeichnen();
+    $('b-schalter').disabled = offline;
+    if (offline) $('b-stamp').textContent = 'Letzter Stand: ' + new Date(bot.generated * 1000).toLocaleString('de-DE');
   }
 
   function zeichnen() {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Depot-Dashboard</title>
+<title>Handelsautomat</title>
 <!-- PWA: installierbar auf Android (Chrome → „App installieren“) und macOS (Chrome/Edge → Installieren, Safari → „Zum Dock hinzufügen“) -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon-32.png" type="image/png">
@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Depot">
+<meta name="apple-mobile-web-app-title" content="Automat">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="config.js"></script>
@@ -52,40 +52,17 @@ button:hover{filter:brightness(.97)}
 .grid>*{min-width:0} /* lange Inhalte (z. B. Auswahllisten) dürfen die Spalte nicht aufdehnen */
 .card h2{font-size:14px;margin:0 0 12px;font-weight:600}
 .chartbox{position:relative;height:260px}
-.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.tabs button{padding:4px 10px;font-size:12px}
-.tabs button.on{background:var(--chip);border-color:var(--accent)}
-.tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;user-select:none}
+th{color:var(--muted);font-weight:500;font-size:12px}
 th:first-child,td:first-child,th.l,td.l{text-align:left}
 td .n{font-weight:500}td .s{color:var(--muted);font-size:12px}
-td.day .s,td.pl .s{display:block}
-.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 8px;font-size:12px}
 .err{color:var(--neg);font-size:12px}
 .empty{text-align:center;padding:40px;color:var(--muted)}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);
   width:min(980px,calc(100vw - 32px));padding:20px}
 dialog::backdrop{background:rgba(0,0,0,.4)}
-dialog input{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;
-  background:var(--bg);color:var(--text)}
-dialog td{padding:4px;border:none}
-dialog select{font:inherit;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
-#etbl.buchungen input[type=date]{min-width:130px}
-#etbl.buchungen select{min-width:96px}
-.kbuch{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.kbuch-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.kbuch-kopf h3{font-size:14px;margin:0}
-.kbuch .e{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
-#geschl .e{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
-#geschl .s{color:var(--muted);font-size:12px}
-dialog .hint{color:var(--muted);font-size:12px;margin:8px 0 14px}
-.row-actions{display:flex;gap:8px;justify-content:space-between;margin-top:14px;flex-wrap:wrap}
 .foot{color:var(--muted);font-size:12px;margin-top:16px}
-.rule{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
-.rule .txt{flex:1}.rule.off .txt{color:var(--muted);text-decoration:line-through}
-.rule button{padding:2px 8px}
 .aform{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .aform select,.aform input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
 .alog{max-height:300px;overflow:auto}
@@ -93,7 +70,6 @@ dialog .hint{color:var(--muted);font-size:12px;margin:8px 0 14px}
 .alog .e b{display:block}.alog .e .s{color:var(--muted);font-size:12px}
 .offline{display:none;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:12px;font-size:13px}
 .offline.on{display:block}
-.only-m{display:none}
 .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
   padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(48px,env(safe-area-inset-bottom))}
 
@@ -102,99 +78,43 @@ dialog .hint{color:var(--muted);font-size:12px;margin:8px 0 14px}
   .wrap{padding-top:max(14px,env(safe-area-inset-top))}
   header{margin-bottom:14px}
   h1{font-size:18px}
-  .only-m{display:inline}.only-d{display:none}
   .kpis{grid-template-columns:1fr 1fr;gap:8px}
   .kpi{padding:12px}
   .kpi .val{font-size:19px}
   .kpi .sub{font-size:12px}
-  #k-depots,.kpi.wide{grid-column:1 / -1}
   .card{padding:14px}
   .chartbox{height:220px}
 
-  /* Positionen als Karten statt Tabelle */
-  .msort{display:flex;gap:8px;align-items:center;margin-bottom:6px}
-  .msort select{font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
-  #tbl thead{display:none}
-  #tbl tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-  #tbl td{display:flex;justify-content:space-between;gap:8px;border:none;padding:2px 0;white-space:normal;text-align:right}
-  #tbl td::before{content:attr(data-label);color:var(--muted);font-size:12px;text-align:left}
-  #tbl td.name{grid-column:1 / -1;display:block;text-align:left;margin-bottom:4px}
-  #tbl td.name::before{content:none}
-  #tbl td .s{display:inline}
-  #tbl td.day .s, #tbl td.pl .s{display:block}
-  #tbl td.empty{grid-column:1 / -1;display:block}
-  .tablewrap{overflow:visible}
-
-  /* Bearbeiten-Dialog als Vollbild mit gestapelten Feldern */
+  /* Dialoge als Vollbild */
   dialog{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;border:none;
     padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
-  #etbl thead{display:none}
-  #etbl tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);position:relative}
-  #etbl td{display:block;padding:0;text-align:left}
-  #etbl td:nth-child(1),#etbl td:nth-child(2){grid-column:1 / -1}
-  #etbl td:nth-child(1){padding-right:40px}
-  #etbl td:last-child{position:absolute;top:10px;right:0}
-  #etbl input{width:100% !important;font-size:16px} /* 16px verhindert Auto-Zoom auf dem Handy */
-  #etbl td::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
-  #etbl td:last-child{top:28px}
-  #etbl.buchungen td:nth-child(1),#etbl.buchungen td:nth-child(2){grid-column:auto}
-  #etbl.buchungen td:nth-child(3),#etbl.buchungen td:nth-child(4){grid-column:1 / -1}
-  #etbl.buchungen td:nth-child(1){padding-right:0}
-  #etbl.buchungen td:last-child{top:auto;bottom:10px}
-  #etbl select{font-size:16px}
-  .row-actions{position:sticky;bottom:calc(-1 * max(16px,env(safe-area-inset-bottom)));background:var(--card);
-    padding:10px 0 max(10px,env(safe-area-inset-bottom));margin-bottom:calc(-1 * max(16px,env(safe-area-inset-bottom)));border-top:1px solid var(--line)}
+  .tablewrap{overflow:visible}
   .aform select,.aform input{font-size:16px;max-width:100%}
   .aform select{flex:1 1 100%}
 }
-@media (min-width:641px){.msort{display:none}.kpi.wide{grid-column:auto}}
-
-/* ---------- Kursverlauf einer Position ---------- */
-tr.klick{cursor:pointer}
-tr.klick:hover td{background:var(--chip)}
-.pfeil{color:var(--muted);font-weight:400}
-#kdlg{width:min(760px,calc(100vw - 32px))}
 .khead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
 .khead button{padding:4px 10px}
-.kkurs{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.kkurs #k-tag{font-size:14px;font-weight:500}
-#kdlg .chartbox{height:280px}
 .kstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
 .kstats>div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
 .kstats .l{color:var(--muted);font-size:12px}
 .kstats .v{font-weight:600;font-variant-numeric:tabular-nums}
-.krech{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
-.krech-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.krech h3{margin:0;font-size:14px}
-.krech ul{margin:6px 0;padding-left:18px}
-.krech .quellen a{color:var(--accent);font-size:12px;margin-right:10px;word-break:break-word}
-.krech .kurz{color:var(--text);font-weight:500}
-@media (max-width:640px){
-  #kdlg{width:100vw}
-  #kdlg .chartbox{height:240px}
-  .kstats{grid-template-columns:1fr 1fr}
-}
+@media (max-width:640px){ .kstats{grid-template-columns:1fr 1fr} }
 
 /* ---------- Einstellungen ---------- */
 button.icon{font-size:17px;line-height:1;padding:6px 10px}
 #edlg{width:min(640px,calc(100vw - 32px))}
-#edlg input[type=checkbox]{width:auto;padding:0;border:none;background:none;flex:none}   /* nicht von „dialog input“ strecken lassen */
-#edlg .aform input{width:110px}
 .esek{border-top:1px solid var(--line);padding-top:12px}
 .esek h3{font-size:15px}
-.linkbtn2{border:none;background:none;color:var(--accent);padding:0;font-size:13px;cursor:pointer}
 @media (max-width:640px){ #edlg{width:100vw} }
 
-/* ---------- Ansicht Depot / Spieldepot ---------- */
-.ansicht{display:flex;gap:4px;background:var(--chip);border-radius:10px;padding:4px;margin:-6px 0 16px;width:max-content;max-width:100%}
+/* ---------- Ansicht: Automat (Hauptsache) / Spieldepot ---------- */
+.ansicht{display:flex;gap:4px;align-items:center;margin:-6px 0 16px}
 .ansicht button{border:none;background:transparent;padding:6px 14px;border-radius:7px}
-.ansicht button.on{background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
-#v-spiel{display:none}
+.ansicht button.on{background:var(--chip);font-weight:600}
+.ansicht button.neben{margin-left:auto;color:var(--muted);font-size:13px}
+#v-spiel,#v-bot{display:none}
 body.v-spiel #v-spiel{display:block}
-body.v-spiel #v-echt, body.v-spiel .nur-echt{display:none !important}
-#v-bot{display:none}
 body.v-bot #v-bot{display:block}
-body.v-bot #v-echt, body.v-bot .nur-echt{display:none !important}
 .badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--chip)}
 .badge.an{background:color-mix(in srgb,var(--pos) 18%,transparent);color:var(--pos)}
 .badge.aus{background:color-mix(in srgb,var(--neg) 18%,transparent);color:var(--neg)}
@@ -238,7 +158,7 @@ body.v-bot #v-echt, body.v-bot .nur-echt{display:none !important}
   #s-tbl td.name::before,#b-tbl td.name::before,#b-warum-tbl td.name::before,#b-warum-tbl td.erg::before{content:none}
 }
 
-/* ---------- Anmeldung (nur Supabase-Fassung) ---------- */
+/* ---------- Anmeldung ---------- */
 #login{display:none;min-height:100dvh;align-items:center;justify-content:center;padding:24px 16px}
 body.abgemeldet #login{display:flex}
 body.abgemeldet .wrap{display:none}
@@ -248,8 +168,6 @@ body.abgemeldet .wrap{display:none}
 #login input{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
 #login button{padding:10px}
 #login .err{min-height:1.2em}
-body:not(.supabase) .nur-supabase{display:none !important}
-body.supabase .nur-lokal{display:none !important}
 .pushzeile{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px}
 </style>
 </head>
@@ -257,7 +175,7 @@ body.supabase .nur-lokal{display:none !important}
 <section id="login">
   <form id="login-form">
     <img src="icons/icon-192.png" alt="">
-    <h1>Depot-Dashboard</h1>
+    <h1>Handelsautomat</h1>
     <input id="l-mail" type="email" autocomplete="username" placeholder="E-Mail" required>
     <input id="l-pass" type="password" autocomplete="current-password" placeholder="Passwort" required>
     <button class="primary" type="submit">Anmelden</button>
@@ -266,64 +184,77 @@ body.supabase .nur-lokal{display:none !important}
 </section>
 <div class="wrap">
   <header>
-    <div>
-      <h1>Depot-Übersicht</h1>
-      <div class="meta nur-echt" id="stamp">Lade Kurse …</div>
-    </div>
+    <h1>Handelsautomat</h1>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button id="einst" class="icon" title="Einstellungen" aria-label="Einstellungen">⚙</button>
-      <button id="logout" class="nur-supabase" title="Abmelden">Abmelden</button>
+      <button id="logout" title="Abmelden">Abmelden</button>
       <button id="refresh">Aktualisieren</button>
-      <button class="primary nur-echt" id="edit"><span class="only-d">Positionen bearbeiten</span><span class="only-m">Bearbeiten</span></button>
     </div>
   </header>
-  <nav class="ansicht nur-supabase" aria-label="Ansicht">
-    <button data-v="echt" class="on">Mein Depot</button><button data-v="spiel">Spieldepot</button><button data-v="bot">Automat</button>
+  <nav class="ansicht" aria-label="Ansicht">
+    <button data-v="bot" class="on">Automat</button><button data-v="spiel" class="neben">Spieldepot</button>
   </nav>
-  <div id="v-echt">
-  <div class="offline" id="offline">Keine Verbindung zum Server – angezeigt wird der letzte gespeicherte Stand.</div>
 
-  <section class="kpis">
-    <div class="card kpi"><div class="label">Gesamtwert</div><div class="val" id="k-total">–</div><div class="sub" id="k-count"></div></div>
-    <div class="card kpi"><div class="label">Heute</div><div class="val" id="k-day">–</div><div class="sub" id="k-daypct"></div></div>
-    <div class="card kpi wide"><div class="label">Gewinn / Verlust</div><div class="val" id="k-pl">–</div><div class="sub" id="k-plpct"></div></div>
-    <div class="card kpi" id="k-depots"><div class="label">Nach Depot</div><div class="sub" id="k-depotlist" style="margin-top:6px"></div></div>
-  </section>
-
-  <section class="grid">
-    <div class="card">
-      <h2>Wertentwicklung <span class="meta" id="line-info">(mit heutigen Anteilen zurückgerechnet)</span></h2>
-      <div class="tabs" id="ranges"></div>
-      <div class="chartbox"><canvas id="line"></canvas></div>
+  <!-- ---------- Handelsautomat (eigenes Spieldepot, handelt selbstständig im Cron) ---------- -->
+  <div id="v-bot">
+    <div class="offline" id="offline">Keine Verbindung – angezeigt wird der letzte gespeicherte Stand.</div>
+    <section class="card" id="b-leer" hidden>
+      <h2>Kein Automat-Depot</h2>
+      <p class="meta" style="margin-top:0">Der Handelsautomat ist für dieses Konto noch nicht eingerichtet.</p>
+    </section>
+    <div id="b-inhalt" hidden>
+      <div class="sbar">
+        <b id="b-name">Automat</b> <span class="badge" id="b-status">–</span>
+        <span class="meta" id="b-stamp"></span>
+        <button id="b-schalter" title="Automat anhalten oder fortsetzen">Anhalten</button>
+      </div>
+      <div class="hinweisbox" id="b-hinweis"></div>
+      <section class="kpis">
+        <div class="card kpi"><div class="label">Gesamtwert</div><div class="val" id="b-total">–</div><div class="sub" id="b-start"></div></div>
+        <div class="card kpi"><div class="label">Gewinn / Verlust seit Start</div><div class="val" id="b-pl">–</div><div class="sub" id="b-vergl"></div></div>
+        <div class="card kpi"><div class="label">Kosten</div><div class="val" id="b-kosten">–</div><div class="sub" id="b-kosteninfo"></div></div>
+        <div class="card kpi"><div class="label">Steuern</div><div class="val" id="b-steuer">–</div><div class="sub" id="b-steuerinfo"></div></div>
+      </section>
+      <section class="card">
+        <h2>Wertverlauf <span class="meta">· Automat im Vergleich, gleiches Startkapital</span></h2>
+        <div class="chartbox"><canvas id="b-chart"></canvas></div>
+        <div class="meta" id="b-chartinfo"></div>
+      </section>
+      <section class="card">
+        <h2>Positionen <span class="meta" id="b-bar"></span></h2>
+        <div class="tablewrap"><table id="b-tbl"><thead><tr><th class="l">Position</th><th>Anteile</th><th>Einstand</th><th>Kurs</th><th>Wert</th><th>Heute</th><th>G/V</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="card" id="b-warum" hidden style="margin-top:16px">
+        <h2>Warum diese Werte? <span class="meta" id="b-warum-stand"></span></h2>
+        <p class="warum-text" id="b-warum-intro"></p>
+        <ol class="warum-schritte" id="b-warum-schritte"></ol>
+        <div class="tablewrap"><table id="b-warum-tbl"><thead><tr><th class="l">Platz · Wert</th><th>3 Monate</th><th>6 Monate</th><th class="v">Schwankung</th><th class="v">Punkte</th><th class="l">Ergebnis</th></tr></thead><tbody></tbody></table></div>
+        <p class="warum-text" id="b-warum-beispiel"></p>
+        <div class="meta">Die Idee dahinter („Momentum“): Was einige Monate stetig gestiegen ist, steigt oft noch eine Weile weiter.
+          Das klappt häufig, aber nicht immer – deshalb verkauft der Automat per Stop-Loss, wenn ein Wert deutlich fällt.
+          Spielgeld, keine Anlageempfehlung.</div>
+      </section>
+      <section class="grid" style="margin-top:16px">
+        <div class="card">
+          <h2>Protokoll <span class="meta">· jede Entscheidung des Automaten</span></h2>
+          <div id="b-protokoll" class="plog"></div>
+        </div>
+        <div class="card">
+          <h2>Kaufprüfungen durch Claude</h2>
+          <div id="b-pruefungen" class="plog"></div>
+          <h2 style="margin-top:18px">Orders</h2>
+          <div id="b-orders" class="plog"></div>
+        </div>
+      </section>
+      <div class="foot">So handelt der Automat: werktags ab 16:00 prüft er den Stop-Loss (25 % bei Aktien und ETFs, 30 % bei Krypto unter dem Hoch seit Kauf).
+        Montags schichtet er um: die 4 Werte mit dem stärksten Anstieg der letzten 3–6 Monate aus DAX, Nasdaq 100, 5 ETFs und 9 Kryptowährungen –
+        nur über ihrem 100-Tage-Schnitt und nur, wenn der Gesamtmarkt über seinem 200-Tage-Schnitt liegt. 1 € Gebühr und Spread je Order,
+        Abgeltungsteuer sofort, Krypto-Steuer (35 %) als Rücklage bis zum Jahresende. Spielgeld – keine echten Orders, keine Anlageempfehlung.</div>
     </div>
-    <div class="card">
-      <h2>Aufteilung</h2>
-      <div class="chartbox"><canvas id="donut"></canvas></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <h2>Positionen</h2>
-    <label class="msort meta">Sortieren nach <select id="msort"></select></label>
-    <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
-  </section>
-
-  <section class="card" id="geschl-karte" style="margin-top:16px" hidden>
-    <h2>Verkaufte Positionen <span class="meta" id="geschl-summe"></span></h2>
-    <div id="geschl"></div>
-  </section>
-
-  <section class="card" style="margin-top:16px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-      <h2 style="margin:0">Ausgelöste Alerts</h2>
-      <button class="linkbtn2" id="einst-alerts" type="button">Alerts einrichten ⚙</button>
-    </div>
-    <div id="a-log" class="alog"></div>
-  </section>
-  </div><!-- /v-echt -->
+  </div><!-- /v-bot -->
 
   <!-- ---------- Spieldepot (Paper-Trading, nur online) ---------- -->
-  <div id="v-spiel" class="nur-supabase">
+  <div id="v-spiel">
     <section class="card" id="s-leer" hidden>
       <h2>Spieldepot anlegen</h2>
       <p class="meta" style="margin-top:0">Mit Spielgeld handeln und Regeln ausprobieren – ohne echtes Geld, ohne echte Orders.</p>
@@ -406,66 +337,8 @@ body.supabase .nur-lokal{display:none !important}
     </div>
   </div><!-- /v-spiel -->
 
-  <!-- ---------- Handelsautomat (eigenes Spieldepot, handelt selbstständig im Cron) ---------- -->
-  <div id="v-bot" class="nur-supabase">
-    <section class="card" id="b-leer" hidden>
-      <h2>Kein Automat-Depot</h2>
-      <p class="meta" style="margin-top:0">Der Handelsautomat ist für dieses Konto noch nicht eingerichtet.</p>
-    </section>
-    <div id="b-inhalt" hidden>
-      <div class="sbar">
-        <b id="b-name">Automat</b> <span class="badge" id="b-status">–</span>
-        <span class="meta" id="b-stamp"></span>
-        <button id="b-schalter" title="Automat anhalten oder fortsetzen">Anhalten</button>
-      </div>
-      <div class="hinweisbox" id="b-hinweis"></div>
-      <section class="kpis">
-        <div class="card kpi"><div class="label">Gesamtwert</div><div class="val" id="b-total">–</div><div class="sub" id="b-start"></div></div>
-        <div class="card kpi"><div class="label">Gewinn / Verlust seit Start</div><div class="val" id="b-pl">–</div><div class="sub" id="b-vergl"></div></div>
-        <div class="card kpi"><div class="label">Kosten</div><div class="val" id="b-kosten">–</div><div class="sub" id="b-kosteninfo"></div></div>
-        <div class="card kpi"><div class="label">Steuern</div><div class="val" id="b-steuer">–</div><div class="sub" id="b-steuerinfo"></div></div>
-      </section>
-      <section class="card">
-        <h2>Wertverlauf <span class="meta">· Automat im Vergleich, gleiches Startkapital</span></h2>
-        <div class="chartbox"><canvas id="b-chart"></canvas></div>
-        <div class="meta" id="b-chartinfo"></div>
-      </section>
-      <section class="card">
-        <h2>Positionen <span class="meta" id="b-bar"></span></h2>
-        <div class="tablewrap"><table id="b-tbl"><thead><tr><th class="l">Position</th><th>Anteile</th><th>Einstand</th><th>Kurs</th><th>Wert</th><th>Heute</th><th>G/V</th></tr></thead><tbody></tbody></table></div>
-      </section>
-      <section class="card" id="b-warum" hidden style="margin-top:16px">
-        <h2>Warum diese Werte? <span class="meta" id="b-warum-stand"></span></h2>
-        <p class="warum-text" id="b-warum-intro"></p>
-        <ol class="warum-schritte" id="b-warum-schritte"></ol>
-        <div class="tablewrap"><table id="b-warum-tbl"><thead><tr><th class="l">Platz · Wert</th><th>3 Monate</th><th>6 Monate</th><th class="v">Schwankung</th><th class="v">Punkte</th><th class="l">Ergebnis</th></tr></thead><tbody></tbody></table></div>
-        <p class="warum-text" id="b-warum-beispiel"></p>
-        <div class="meta">Die Idee dahinter („Momentum“): Was einige Monate stetig gestiegen ist, steigt oft noch eine Weile weiter.
-          Das klappt häufig, aber nicht immer – deshalb verkauft der Automat per Stop-Loss, wenn ein Wert deutlich fällt.
-          Spielgeld, keine Anlageempfehlung.</div>
-      </section>
-      <section class="grid" style="margin-top:16px">
-        <div class="card">
-          <h2>Protokoll <span class="meta">· jede Entscheidung des Automaten</span></h2>
-          <div id="b-protokoll" class="plog"></div>
-        </div>
-        <div class="card">
-          <h2>Kaufprüfungen durch Claude</h2>
-          <div id="b-pruefungen" class="plog"></div>
-          <h2 style="margin-top:18px">Orders</h2>
-          <div id="b-orders" class="plog"></div>
-        </div>
-      </section>
-      <div class="foot">So handelt der Automat: werktags ab 16:00 prüft er den Stop-Loss (25 % bei Aktien und ETFs, 30 % bei Krypto unter dem Hoch seit Kauf).
-        Montags schichtet er um: die 4 Werte mit dem stärksten Anstieg der letzten 3–6 Monate aus DAX, Nasdaq 100, 5 ETFs und 9 Kryptowährungen –
-        nur über ihrem 100-Tage-Schnitt und nur, wenn der Gesamtmarkt über seinem 200-Tage-Schnitt liegt. 1 € Gebühr und Spread je Order,
-        Abgeltungsteuer sofort, Krypto-Steuer (35 %) als Rücklage bis zum Jahresende. Spielgeld – keine echten Orders, keine Anlageempfehlung.</div>
-    </div>
-  </div><!-- /v-bot -->
-
   <div class="foot">Kurse von Yahoo Finance, teils verzögert, ohne Gewähr. Fremdwährungen in EUR umgerechnet.
-    <span class="nur-lokal">Alle Daten bleiben auf deinem Rechner.</span>
-    <span class="nur-supabase">Daten liegen in deinem Supabase-Projekt, nur für dein Konto lesbar.</span></div>
+    Daten liegen in deinem Supabase-Projekt, nur für dein Konto lesbar.</div>
 </div>
 
 <dialog id="edlg">
@@ -474,31 +347,14 @@ body.supabase .nur-lokal{display:none !important}
     <button id="e-zu" aria-label="Schließen">✕</button>
   </div>
   <section class="esek">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-        <h3 style="margin:0">Alerts
-          <span class="meta nur-lokal">· Mac-Mitteilung, geprüft jede Minute solange der Server läuft</span>
-          <span class="meta nur-supabase">· Push-Mitteilung, geprüft alle 5 Minuten</span></h3>
-        <button id="a-test">Test-Mitteilung</button>
-      </div>
-      <div class="pushzeile nur-supabase" style="margin:0 0 10px">
-        <span>Auf diesem Gerät: <b id="p-status">…</b></span>
-        <button id="p-an">Push aktivieren</button>
-        <button id="p-aus">Ausschalten</button>
-      </div>
-      <div id="a-rules"></div>
-      <form id="a-form" class="aform">
-        <select id="a-type">
-          <option value="day_move">Tagesbewegung ±</option>
-          <option value="price_below">Kurs fällt unter</option>
-          <option value="price_above">Kurs steigt über</option>
-          <option value="pl_below">Verlust seit Kauf ab</option>
-          <option value="portfolio_day_move">Portfolio-Tagesbewegung ±</option>
-        </select>
-        <select id="a-target"></select>
-        <input id="a-value" inputmode="decimal" placeholder="Wert" required style="width:100px">
-        <span id="a-unit" class="meta">%</span>
-        <button class="primary" type="submit">+ Alert</button>
-      </form>
+    <h3 style="margin:0 0 4px">Push-Mitteilungen</h3>
+    <p class="meta" style="margin:0 0 10px">Kommen bei Orders des Automaten und wenn Claude einen Kauf ablehnt.</p>
+    <div class="pushzeile" style="margin:0">
+      <span>Auf diesem Gerät: <b id="p-status">…</b></span>
+      <button id="p-an">Push aktivieren</button>
+      <button id="p-aus">Ausschalten</button>
+      <button id="p-test">Test-Mitteilung</button>
+    </div>
   </section>
 </dialog>
 
@@ -512,49 +368,8 @@ body.supabase .nur-lokal{display:none !important}
   <div class="meta" id="bt-hinweis" style="margin-top:10px"></div>
 </dialog>
 
-<dialog id="kdlg">
-  <div class="khead">
-    <div>
-      <h2 id="k-name" style="margin:0;font-size:17px"></h2>
-      <div class="meta" id="k-sub"></div>
-    </div>
-    <button id="k-zu" title="Schließen" aria-label="Schließen">✕</button>
-  </div>
-  <div class="kkurs"><span id="k-preis"></span> <span id="k-tag"></span></div>
-  <div class="tabs" id="k-ranges"></div>
-  <div class="chartbox"><canvas id="k-chart"></canvas></div>
-  <div class="kstats" id="k-stats"></div>
-  <div class="kbuch nur-supabase" id="k-buch">
-    <div class="kbuch-kopf">
-      <h3>Käufe und Verkäufe</h3>
-      <div style="display:flex;gap:6px"><button id="k-kauf">+ Zukauf</button><button id="k-verkauf">− Verkauf</button></div>
-    </div>
-    <div id="k-buchliste"></div>
-  </div>
-  <div class="krech">
-    <div class="krech-kopf">
-      <h3>Nachrichten</h3>
-      <button id="k-claude" title="Öffnet claude.ai mit einer fertigen Frage (nutzt dein Claude-Abo, keine API-Kosten)">In Claude nachfragen ↗</button>
-    </div>
-    <div id="k-rech" class="meta">Automatische Recherchen erscheinen hier, wenn ein Tagesbewegungs-Alert auslöst.</div>
-  </div>
-  <div class="meta" style="margin-top:10px">Tagesschlusskurse in EUR. Gestrichelt: dein Einstandskurs (Einstand ÷ Anteile), wenn er im angezeigten Bereich liegt.</div>
-</dialog>
-
-<dialog id="dlg">
-  <h2 style="margin:0 0 4px;font-size:16px">Positionen bearbeiten</h2>
-  <div class="hint">Kennung: ISIN (z.&nbsp;B. IE00BK5BQT80) oder Yahoo-Ticker (z.&nbsp;B. SAP.DE). Einstand = gesamter Kaufpreis in € (optional, für Gewinn/Verlust).</div>
-  <div class="tablewrap">
-    <table id="etbl"><thead><tr><th class="l">Name</th><th class="l">ISIN / Ticker</th><th class="l">Depot</th><th class="l">Anteile</th><th class="l">Einstand €</th><th></th></tr></thead><tbody></tbody></table>
-    <datalist id="e-werte"></datalist><datalist id="e-depots"></datalist>
-  </div>
-  <div class="row-actions">
-    <button id="addrow">+ Position</button>
-    <div style="display:flex;gap:8px"><button id="cancel">Abbrechen</button><button class="primary" id="save">Speichern</button></div>
-  </div>
-</dialog>
-
 <script>
+// Gemeinsame Hilfsfunktionen für automat.js und spiel.js
 const eur = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
 const num = (v,d=2)=>new Intl.NumberFormat('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v);
 const pct = v => (v>=0?'+':'')+num(v)+' %';
@@ -564,36 +379,12 @@ const qty = v => new Intl.NumberFormat('de-DE',{maximumFractionDigits:6}).format
 const priceFmt = v => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',
   minimumFractionDigits:2,maximumFractionDigits: v<1?4:2}).format(v);
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const datumDe = d => new Date(d+'T12:00:00').toLocaleDateString('de-DE');
-const PALETTE = ['#2563eb','#16a34a','#f59e0b','#db2777','#7c3aed','#0891b2','#dc2626','#65a30d','#ea580c','#4f46e5','#0d9488','#a16207'];
-
-let data = null, lineChart = null, donutChart = null;
-let range = localGet('range') || '1J', sortKey = localGet('sort') || 'value', sortDir = -1;
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function localGet(k){try{return localStorage.getItem('dd.'+k)}catch(e){return null}}
 function localSet(k,v){try{localStorage.setItem('dd.'+k,v)}catch(e){}}
 
-// Letzten Stand auf dem Gerät merken, damit die App auch ohne Verbindung etwas zeigt
-const STAND='dd.letzterStand';
-let laedt=false;
-async function load(){
-  if(laedt) return; laedt=true;
-  document.getElementById('stamp').textContent = 'Lade Kurse …';
-  let offline=false;
-  try{
-    data = await API.portfolio();
-    offline = !!data._offline;
-    if(!offline) localSet(STAND, JSON.stringify(data));
-  }catch(e){
-    console.warn('Portfolio:', e);
-    try{ data = JSON.parse(localGet(STAND)); }catch(_){ data = null; }
-    offline = true;
-    if(!data){ document.getElementById('stamp').textContent = 'Keine Verbindung: '+e.message; document.getElementById('offline').classList.add('on'); laedt=false; return; }
-  }
-  laedt=false;
-  render();
-  document.getElementById('offline').classList.toggle('on', offline);
-  if(offline) document.getElementById('stamp').textContent = 'Letzter Stand: '+new Date(data.generated*1000).toLocaleString('de-DE');
-}
+// Reste früherer Fassungen auf dem Gerät löschen
+try{ ['letzterStand','range','sort','krange'].forEach(k=>localStorage.removeItem('dd.'+k)); }catch(e){}
 
 // Service Worker anmelden (macht die App installierbar und offline startbar)
 // data-sw am <html> zeigt das Ergebnis (hilft bei der Fehlersuche)
@@ -616,456 +407,8 @@ if('serviceWorker' in navigator){
     .catch(e=>{document.documentElement.dataset.sw='fehler'; console.warn('Service Worker:', e);});
 }
 
-function render(){
-  const P = data.positions;
-  const ok = P.filter(p=>!p.error);
-  const total = ok.reduce((s,p)=>s+p.value,0);
-  const day = ok.reduce((s,p)=>s+p.day_abs,0);
-  const prevTotal = total - day;
-  document.getElementById('stamp').textContent = 'Stand: '+new Date(data.generated*1000).toLocaleString('de-DE')+' · aktualisiert automatisch jede Minute';
-  document.getElementById('k-total').textContent = eur.format(total);
-  document.getElementById('k-count').textContent = P.length+' Positionen';
-  const kd = document.getElementById('k-day'); kd.textContent = signed(day); kd.className='val '+cls(day);
-  const kdp = document.getElementById('k-daypct'); kdp.textContent = prevTotal? pct(day/prevTotal*100):''; kdp.className='sub '+cls(day);
-
-  const withCost = ok.filter(p=>p.einstand!=null && p.einstand!=='');
-  if(withCost.length){
-    const cost = withCost.reduce((s,p)=>s+Number(p.einstand),0);
-    const val = withCost.reduce((s,p)=>s+p.value,0);
-    const pl = val-cost;
-    const e=document.getElementById('k-pl'); e.textContent=signed(pl); e.className='val '+cls(pl);
-    const s=document.getElementById('k-plpct'); s.textContent=pct(pl/cost*100)+(withCost.length<ok.length?` · ${withCost.length} von ${ok.length} mit Einstand`:''); s.className='sub '+cls(pl);
-  } else {
-    document.getElementById('k-pl').textContent='–';
-    document.getElementById('k-plpct').textContent='Einstand eintragen für G/V';
-  }
-
-  const depots = {};
-  ok.forEach(p=>{const d=p.depot||'Ohne Depot'; depots[d]=(depots[d]||0)+p.value});
-  document.getElementById('k-depotlist').innerHTML = Object.entries(depots).sort((a,b)=>b[1]-a[1])
-    .map(([d,v])=>`<div style="display:flex;justify-content:space-between;gap:8px;white-space:nowrap"><span>${esc(d)} <span class="meta">${total?num(v/total*100,0):0} %</span></span><b>${eur.format(v)}</b></div>`).join('');
-
-  if(data.realisiert) document.getElementById('k-plpct').textContent += ` · aus Verkäufen ${signed(data.realisiert)}`;
-
-  renderTable(P,total); renderGeschlossen(); renderDonut(ok,total); renderLine(ok);
-}
-
-// Vollständig verkaufte Positionen mit realisiertem Gewinn/Verlust (nur Online-Fassung mit Buchungen)
-function renderGeschlossen(){
-  const g=data.geschlossen||[], karte=document.getElementById('geschl-karte');
-  karte.hidden=!g.length; if(!g.length) return;
-  const summe=g.reduce((s,x)=>s+(x.realisiert??0),0);
-  const sm=document.getElementById('geschl-summe'); sm.textContent=`· realisiert ${signed(summe)}`; sm.className='meta '+cls(summe);
-  document.getElementById('geschl').innerHTML=g.map(x=>`<div class="e">
-      <div><b>${esc(x.name||x.id)}</b><div class="s">${esc(x.id)} · ${esc(x.depot||'–')} · ${x.verkauft_am?'zuletzt verkauft am '+datumDe(x.verkauft_am):'ohne Datum'}${x.warnung?' · <span class="err">'+esc(x.warnung)+'</span>':''}</div></div>
-      <div class="${x.realisiert!=null?cls(x.realisiert):''}">${x.realisiert!=null?signed(x.realisiert):'–'}</div></div>`).join('');
-}
-
-function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-
-const COLS = [
-  ['name','Position','l'],['depot','Depot','l'],['anteile','Anteile'],['price','Kurs'],
-  ['value','Wert'],['day_pct','Heute'],['weight','Anteil'],['pl_abs','G/V']
-];
-function renderTable(P,total){
-  const t=document.getElementById('tbl');
-  t.tHead.innerHTML='<tr>'+COLS.map(([k,l,c])=>`<th data-k="${k}" class="${c||''}">${l}${sortKey===k?(sortDir<0?' ↓':' ↑'):''}</th>`).join('')+'</tr>';
-  t.tHead.querySelectorAll('th').forEach(th=>th.onclick=()=>{const k=th.dataset.k; if(sortKey===k) sortDir*=-1; else {sortKey=k; sortDir=-1;} localSet('sort',k); renderTable(P,total);});
-  // Handy: Sortierung per Auswahlliste (Tabellenkopf ist dort ausgeblendet)
-  const ms=document.getElementById('msort');
-  ms.innerHTML=COLS.map(([k,l])=>`<option value="${k}" ${k===sortKey?'selected':''}>${l}</option>`).join('');
-  ms.onchange=()=>{sortKey=ms.value; sortDir=(sortKey==='name'||sortKey==='depot')?1:-1; localSet('sort',sortKey); renderTable(P,total);};
-  if(!P.length){ t.tBodies[0].innerHTML=`<tr><td colspan="8" class="empty">Noch keine Positionen. Klicke oben auf „${BUCHUNGEN?'Käufe &amp; Verkäufe':'Positionen bearbeiten'}“.</td></tr>`; return; }
-  const rows = P.map((p,i)=>({...p, _i:i, weight: total? p.value/total*100 : 0}));
-  rows.sort((a,b)=>{const x=a[sortKey]??-Infinity, y=b[sortKey]??-Infinity; return (typeof x==='string'? x.localeCompare(y) : x-y)*sortDir;});
-  t.tBodies[0].innerHTML = rows.map(p=>{
-    // data-label = Beschriftung in der Handy-Ansicht (Karten statt Tabelle)
-    if(p.error) return `<tr><td class="name"><div class="n">${esc(p.name||p.id)}</div><div class="err">${esc(p.error)}</div></td><td class="l" data-label="Depot"><span>${esc(p.depot)}</span></td><td data-label="Anteile"><span>${qty(p.anteile)}</span></td><td colspan="5" class="only-d"></td></tr>`;
-    return `<tr class="klick" data-i="${p._i}" title="Kursverlauf anzeigen">
-      <td class="name"><div class="n">${esc(p.name||p.symbol)} <span class="pfeil">›</span></div><div class="s">${esc(p.id)}${p.symbol&&p.symbol!==p.id?' · '+esc(p.symbol):''}${p.currency_src&&p.currency_src!=='EUR'?' · '+esc(p.currency_src):''}${p.warnung?' · <span class="err">'+esc(p.warnung)+'</span>':''}</div></td>
-      <td class="l" data-label="Depot"><span class="chip">${esc(p.depot||'–')}</span></td>
-      <td data-label="Anteile"><span>${qty(p.anteile)}</span></td>
-      <td data-label="Kurs"><span>${priceFmt(p.price)}</span></td>
-      <td data-label="Wert"><b>${eur.format(p.value)}</b></td>
-      <td data-label="Heute" class="day ${cls(p.day_pct)}"><span>${pct(p.day_pct)}<span class="s">${signed(p.day_abs)}</span></span></td>
-      <td data-label="Anteil"><span>${num(p.weight,1)} %</span></td>
-      <td data-label="G/V" class="pl ${p.pl_abs!=null?cls(p.pl_abs):''}"><span>${p.pl_abs!=null? signed(p.pl_abs)+`<span class="s">${pct(p.pl_pct)}</span>`:'<span class="s">–</span>'}</span></td>
-    </tr>`;}).join('');
-  // Antippen/Klicken öffnet den Kursverlauf der Position
-  t.tBodies[0].querySelectorAll('tr[data-i]').forEach(tr=>tr.onclick=()=>zeigeVerlauf(Number(tr.dataset.i)));
-}
-
-function renderDonut(ok,total){
-  const rows=[...ok].sort((a,b)=>b.value-a.value);
-  const top=rows.slice(0,9), rest=rows.slice(9).reduce((s,p)=>s+p.value,0);
-  const labels=top.map(p=>p.name||p.symbol).concat(rest?['Sonstige']:[]);
-  const vals=top.map(p=>p.value).concat(rest?[rest]:[]);
-  const cfg={type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:PALETTE,borderColor:css('--card'),borderWidth:2}]},
-    options:{maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:css('--text'),boxWidth:10,font:{size:11}}},
-      tooltip:{callbacks:{label:c=>`${c.label}: ${eur.format(c.raw)} (${num(c.raw/total*100,1)} %)`}}}}};
-  if(donutChart){donutChart.data=cfg.data; donutChart.update();} else donutChart=new Chart(document.getElementById('donut'),cfg);
-}
-
-const RANGES={'1M':31,'3M':92,'6M':183,'1J':366};
-function renderLine(ok){
-  const rb=document.getElementById('ranges');
-  rb.innerHTML=Object.keys(RANGES).map(r=>`<button class="${r===range?'on':''}" data-r="${r}">${r}</button>`).join('');
-  rb.querySelectorAll('button').forEach(b=>b.onclick=()=>{range=b.dataset.r; localSet('range',range); renderLine(ok);});
-  const cutoff=new Date(Date.now()-RANGES[range]*864e5).toISOString().slice(0,10);
-  let series=[];
-  if(data.verlauf){
-    // online: Bestand des jeweiligen Tages aus den Buchungen (verkaufte Werte bis zum Verkauf, Zukäufe ab Kaufdatum)
-    document.getElementById('line-info').textContent='(Bestand des jeweiligen Tages)';
-    return linieMitBuchungen(data.verlauf.filter(([d])=>d>=cutoff));
-  } else {
-  // Tageswerte je Position auf gemeinsame Kalendertage legen, Lücken vorwärts füllen
-  const dayKey=t=>new Date(t*1000).toISOString().slice(0,10);
-  const maps=ok.map(p=>{const m=new Map(); p.history.forEach(([t,c])=>m.set(dayKey(t),c)); return {p,m};});
-  const days=[...new Set(maps.flatMap(x=>[...x.m.keys()]))].sort();
-  // Vor dem ersten Kurs (z. B. Börsengang) mit dem ersten bekannten Kurs auffüllen
-  const last=maps.map(x=>x.m.size? x.m.get([...x.m.keys()].sort()[0]) : 0);
-  for(const d of days){
-    maps.forEach((x,i)=>{if(x.m.has(d)) last[i]=x.m.get(d);});
-    if(d<cutoff) continue;
-    series.push([d, maps.reduce((s,x,i)=>s+last[i]*(x.p.anteile||0),0)]);
-  }
-  }
-  const up = series.length>1 && series.at(-1)[1]>=series[0][1];
-  const color = up?css('--pos'):css('--neg');
-  const cfg={type:'line',data:{labels:series.map(s=>new Date(s[0]).toLocaleDateString('de-DE',{day:'2-digit',month:'short'})),
-      datasets:[{data:series.map(s=>s[1]),borderColor:color,backgroundColor:color+'22',fill:true,pointRadius:0,borderWidth:2,tension:.15}]},
-    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>eur.format(c.raw)}}},
-      scales:{x:{ticks:{color:css('--muted'),maxTicksLimit:innerWidth<=640?4:7,maxRotation:0},grid:{display:false}},
-              y:{ticks:{color:css('--muted'),callback:v=>eur.format(v).replace(/,\d\d/,'')},grid:{color:css('--line')}}}}};
-  if(series.length>1){
-    const ch=series.at(-1)[1]-series[0][1];
-    cfg.options.plugins.title={display:true,align:'start',color,text:`${range}: ${signed(ch)} (${pct(ch/series[0][1]*100)})`};
-  }
-  if(lineChart) lineChart.destroy(); lineChart=new Chart(document.getElementById('line'),cfg);
-}
-
-// Senkrechte, gestrichelte Markierungen für Käufe und Verkäufe (eigenes kleines Chart.js-Plugin)
-const markierungen={id:'markierungen',afterDatasetsDraw(chart,_a,opts){
-  const {ctx,chartArea:{top,bottom,left,right},scales:{x}}=chart;
-  (opts.liste||[]).forEach((m,k)=>{
-    const px=x.getPixelForValue(m.i); if(px<left-1||px>right+1) return;
-    ctx.save(); ctx.strokeStyle=m.farbe; ctx.fillStyle=m.farbe; ctx.lineWidth=1.2; ctx.setLineDash([4,3]);
-    ctx.beginPath(); ctx.moveTo(px,top); ctx.lineTo(px,bottom); ctx.stroke(); ctx.setLineDash([]);
-    ctx.font='600 11px system-ui,-apple-system,sans-serif';
-    const rechts=px>right-150; ctx.textAlign=rechts?'right':'left';
-    ctx.fillText(m.text, px+(rechts?-5:5), top+12+(k%3)*14);
-    ctx.restore();
-  });
-}};
-
-// Online: Wertentwicklung mit Buchungen. Verlaufszeile = [Tag, Wert, davon später verkauft, Käufe − Verkäufe zum Tageskurs]
-function linieMitBuchungen(series){
-  const kurz=n=>n.length>22?n.slice(0,21)+'…':n;
-  const namenText=namen=>namen.slice(0,2).map(kurz).join(', ')+(namen.length>2?` +${namen.length-2}`:'');
-  const tage=series.map(s=>s[0]);
-  // Käufe/Verkäufe auf den ersten Kurstag ab dem Buchungsdatum legen (Wochenende → Montag)
-  const liste=(data.ereignisse||[]).map(e=>({e, i:tage.findIndex(t=>t>=e.tag)})).filter(x=>x.i>0)
-    .map(({e,i})=>({i, farbe:e.art==='kauf'?css('--pos'):css('--neg'), text:`${e.art==='kauf'?'▲ Kauf':'▼ Verkauf'} ${namenText(e.namen)}`, e}));
-  const gehalten=series.map(s=>s[1]-s[2]), verkauft=series.map(s=>s[2]);
-  const mitVerkauf=verkauft.some(v=>v>0.5);
-  const grau=css('--muted');
-  const datasets=[{label:'Heute noch im Depot',data:gehalten,borderColor:css('--accent'),backgroundColor:css('--accent')+'26',fill:'origin',pointRadius:0,borderWidth:2,tension:.15,stack:'w'}];
-  if(mitVerkauf) datasets.push({label:'Inzwischen verkauft',data:verkauft,borderColor:grau,backgroundColor:grau+'40',borderDash:[4,3],fill:'-1',pointRadius:0,borderWidth:1.2,tension:.15,stack:'w'});
-  const cfg={type:'line',plugins:[markierungen],
-    data:{labels:series.map(s=>new Date(s[0]).toLocaleDateString('de-DE',{day:'2-digit',month:'short'})),datasets},
-    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{markierungen:{liste},
-        legend:{display:mitVerkauf,labels:{color:css('--text'),boxWidth:12,font:{size:11}}},
-        tooltip:{callbacks:{
-          label:c=>`${c.dataset.label}: ${eur.format(c.raw)}`,
-          footer:items=>{ const i=items[0].dataIndex, z=series[i]; const zeilen=[`Depotwert: ${eur.format(z[1])}`];
-            liste.filter(m=>m.i===i).forEach(m=>zeilen.push(`${m.e.art==='kauf'?'Kauf':'Verkauf'}: ${m.e.namen.join(', ')}`)); return zeilen; }}}},
-      scales:{x:{ticks:{color:css('--muted'),maxTicksLimit:innerWidth<=640?4:7,maxRotation:0},grid:{display:false}},
-              // übereinanderliegende Flächen nur ab 0 ehrlich vergleichbar
-              y:{stacked:true,beginAtZero:mitVerkauf,ticks:{color:css('--muted'),callback:v=>eur.format(v).replace(/,\d\d/,'')},grid:{color:css('--line')}}}}};
-  if(series.length>1){
-    // Gesamtänderung = Kursentwicklung + Käufe/Verkäufe (zum Tageskurs bewertet)
-    const ch=series.at(-1)[1]-series[0][1], fluss=series.slice(1).reduce((s,z)=>s+z[3],0), kurs=ch-fluss;
-    const basis=series[0][1]||1;
-    cfg.options.plugins.title={display:true,align:'start',color:kurs>=0?css('--pos'):css('--neg'),
-      text:[`${range}: Kurse ${signed(kurs)} (${pct(kurs/basis*100)})`,
-        Math.abs(fluss)>0.5?`Depotwert ${signed(ch)} · davon Käufe/Verkäufe ${signed(fluss)}`:`Depotwert ${signed(ch)}`],
-      font:{size:12,weight:'600'}};
-  }
-  if(lineChart) lineChart.destroy(); lineChart=new Chart(document.getElementById('line'),cfg);
-}
-
-// ---- Kursverlauf einer Position ----
-const kdlg=document.getElementById('kdlg');
-let kIndex=null, kRange=localGet('krange')||'1J', kChart=null;
-function zeigeVerlauf(i){ kIndex=i; renderVerlauf(); if(!kdlg.open) kdlg.showModal(); }
-document.getElementById('k-zu').onclick=()=>kdlg.close();
-kdlg.addEventListener('click',e=>{ if(e.target===kdlg) kdlg.close(); });   // Klick neben den Dialog schließt
-// Das close-Ereignis kommt verzögert – nur aufräumen, wenn der Dialog inzwischen nicht wieder geöffnet wurde
-kdlg.addEventListener('close',()=>{ if(kdlg.open) return; kIndex=null; rechFuer=null; if(kChart){kChart.destroy(); kChart=null;} });
-
-function renderVerlauf(){
-  const p=data?.positions?.[kIndex];
-  if(!p || p.error){ kdlg.close(); return; }
-  document.getElementById('k-name').textContent=p.name||p.symbol;
-  document.getElementById('k-sub').textContent=[p.id, p.symbol!==p.id?p.symbol:'', p.exchange, p.depot].filter(Boolean).join(' · ');
-  document.getElementById('k-preis').textContent=priceFmt(p.price);
-  const kt=document.getElementById('k-tag'); kt.textContent=`${pct(p.day_pct)} heute`; kt.className=cls(p.day_pct);
-
-  const rb=document.getElementById('k-ranges');
-  rb.innerHTML=Object.keys(RANGES).map(r=>`<button class="${r===kRange?'on':''}" data-r="${r}">${r}</button>`).join('');
-  rb.querySelectorAll('button').forEach(b=>b.onclick=()=>{kRange=b.dataset.r; localSet('krange',kRange); renderVerlauf();});
-
-  const ab=Date.now()/1000-RANGES[kRange]*86400;
-  const reihe=(p.history||[]).filter(([t])=>t>=ab);
-  // Heutigen Kurs anhängen, falls der letzte Tagesschluss von gestern ist
-  if(reihe.length && new Date(reihe.at(-1)[0]*1000).toDateString()!==new Date().toDateString()) reihe.push([Date.now()/1000, p.price]);
-  const werte=reihe.map(r=>r[1]);
-  const einstandsKurs = p.einstand!=null && p.anteile ? Number(p.einstand)/p.anteile : null;
-  const up = werte.length>1 && werte.at(-1)>=werte[0];
-  const farbe = up?css('--pos'):css('--neg');
-
-  const datasets=[{data:werte,borderColor:farbe,backgroundColor:farbe+'22',fill:true,pointRadius:0,borderWidth:2,tension:.15,label:'Kurs'}];
-  // Einstandslinie nur zeigen, wenn sie nahe am Kursbereich liegt – sonst würde der Kurs platt gedrückt
-  const lo=Math.min(...werte), hi=Math.max(...werte), spanne=(hi-lo)||hi*0.1;
-  const zeigeEinstand = einstandsKurs && einstandsKurs>=lo-spanne && einstandsKurs<=hi+spanne;
-  if(zeigeEinstand) datasets.push({data:werte.map(()=>einstandsKurs),borderColor:css('--muted'),borderDash:[5,4],borderWidth:1.5,pointRadius:0,fill:false,label:'Einstand'});
-  const cfg={type:'line',data:{labels:reihe.map(r=>new Date(r[0]*1000).toLocaleDateString('de-DE',{day:'2-digit',month:'short',year:kRange==='1J'?'2-digit':undefined})),datasets},
-    options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
-      plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}: ${priceFmt(c.raw)}`}}},
-      scales:{x:{ticks:{color:css('--muted'),maxTicksLimit:innerWidth<=640?4:7,maxRotation:0},grid:{display:false}},
-              y:{ticks:{color:css('--muted'),callback:v=>priceFmt(v)},grid:{color:css('--line')}}}}};
-  if(kChart) kChart.destroy();
-  kChart=new Chart(document.getElementById('k-chart'),cfg);
-
-  const box=(l,v,c='')=>`<div><div class="l">${l}</div><div class="v ${c}">${v}</div></div>`;
-  const st=[];
-  if(werte.length>1){
-    const d=werte.at(-1)-werte[0];
-    st.push(box(`Veränderung ${kRange}`, `${pct(d/werte[0]*100)}`, cls(d)));
-    st.push(box(`Hoch ${kRange}`, priceFmt(Math.max(...werte))), box(`Tief ${kRange}`, priceFmt(Math.min(...werte))));
-  }
-  st.push(box('Positionswert', eur.format(p.value)));
-  if(einstandsKurs){
-    st.push(box('Einstandskurs', priceFmt(einstandsKurs)));
-    st.push(box('Gewinn / Verlust', `${signed(p.pl_abs)} (${pct(p.pl_pct)})`, cls(p.pl_abs)));
-  }
-  if(!werte.length) st.unshift(box('Kursverlauf','keine Daten'));
-  document.getElementById('k-stats').innerHTML=st.join('');
-  const kb=document.getElementById('k-buch'); kb.hidden=!(BUCHUNGEN && p.buchungen);
-  if(!kb.hidden) document.getElementById('k-buchliste').innerHTML=[...p.buchungen].reverse().map(b=>`<div class="e">
-      <span>${b.datum?datumDe(b.datum):'Anfangsbestand'} · ${b.art==='kauf'?'Kauf':'<span class="neg">Verkauf</span>'} ${qty(b.anteile)}</span>
-      <span>${b.betrag!=null?eur.format(b.betrag)+` <span class="meta">(${priceFmt(b.betrag/b.anteile)} je Anteil)</span>`:'<span class="meta">Betrag unbekannt</span>'}</span></div>`).join('');
-  rechercheZeigen(p);
-}
-
-// ---- Recherche: automatische Ergebnisse (online) und Frage an claude.ai (immer) ----
-let rechFuer=null;
-async function rechercheZeigen(p){
-  const ziel=document.getElementById('k-rech');
-  if(API.modus!=='supabase'){ ziel.textContent='Automatische Recherchen gibt es in der Online-Fassung.'; return; }
-  if(rechFuer===p.id) return;            // bei minütlicher Aktualisierung nicht neu laden
-  rechFuer=p.id;
-  const { data, error } = await sb.from('recherchen').select('zeit, status, modell, inhalt, kosten_usd, anlass')
-    .eq('kennung', p.id).order('zeit',{ascending:false}).limit(1);
-  if(kIndex===null || data===null && error){ return; }
-  const r=data?.[0];
-  if(!r){ ziel.innerHTML='Noch keine automatische Recherche. Sie startet, wenn ein Tagesbewegungs-Alert für diese Position auslöst.'; return; }
-  const wann=new Date(r.zeit).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-  const i=r.inhalt||{};
-  if(r.status==='offen'){ ziel.innerHTML=`<i>Recherche läuft …</i> (${esc(r.anlass)}, ${wann})`; return; }
-  if(r.status==='fehler'||r.status==='uebersprungen'){ ziel.innerHTML=`Recherche vom ${wann} nicht möglich: ${esc(i.fehler||r.status)}`; return; }
-  const sichere=(u)=>/^https?:\/\//i.test(u)?u:'#';
-  ziel.innerHTML=`<div class="kurz">${esc(i.kurzfassung)}</div>
-    ${i.gruende?.length?`<ul>${i.gruende.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`:''}
-    ${i.quellen?.length?`<div class="quellen">${i.quellen.map(q=>`<a href="${esc(sichere(q.url))}" target="_blank" rel="noopener noreferrer">${esc(q.titel||q.url)}</a>`).join('')}</div>`:''}
-    <div class="meta" style="margin-top:6px">${r.status==='demo'?'Demo-Modus – '+esc(i.demo_hinweis||''):
-      `${esc(r.anlass)} · ${wann} · ${i.sicherheit==='unklar'?'Grund unklar · ':''}Kosten ${num(Number(r.kosten_usd)/1.10,2)} € · automatisch erstellt, keine Anlageempfehlung`}</div>`;
-}
-document.getElementById('k-claude').onclick=async()=>{
-  const p=data?.positions?.[kIndex]; if(!p) return;
-  const frage=`Warum hat sich ${p.name||p.id} (${p.symbol||p.id}${p.id!==p.symbol?', '+p.id:''}) heute um ${pct(p.day_pct)} bewegt? `+
-    `Suche aktuelle Nachrichten der letzten Tage und fasse sie kurz auf Deutsch zusammen: mögliche Gründe, mit Quellen. Keine Kaufempfehlung.`;
-  try{ await navigator.clipboard.writeText(frage); }catch(e){}
-  window.open('https://claude.ai/new?q='+encodeURIComponent(frage),'_blank','noopener');
-};
-
-// ---- Bearbeiten ----
-const dlg=document.getElementById('dlg'); let original=[];
-const BUCHUNGEN = typeof API.buchungen === 'function';   // online: Buchungen (Kauf/Verkauf mit Datum) statt fester Positionen
-const heute = () => new Date().toLocaleDateString('sv-SE'); // JJJJ-MM-TT in Ortszeit
-// Zahl in deutscher oder englischer Schreibweise („1.234,56“ oder „1234.56“); leer = null, ungültig = NaN
-const zahlAus = v => { let t=String(v??'').trim().replace(/\s|€/g,''); if(!t) return null; if(t.includes(',')) t=t.replace(/\./g,'').replace(',','.'); const n=Number(t); return Number.isFinite(n)?n:NaN; };
-const deZahl = v => v==null ? '' : String(v).replace('.',',');
-if(BUCHUNGEN){
-  document.querySelector('#edit .only-d').textContent='Käufe & Verkäufe';
-  document.querySelector('#edit .only-m').textContent='Buchungen';
-}
-
-function erow(h={}){
-  const tr=document.createElement('tr');
-  tr.dataset.symbol=h.symbol||''; tr.dataset.origId=h.id||''; tr.dataset.uid=h.uid||'';
-  tr.innerHTML=`<td data-label="Name"><input data-f="name" value="${esc(h.name)}" placeholder="z. B. Vanguard All-World"></td>
-    <td data-label="ISIN / Ticker"><input data-f="id" value="${esc(h.id)}" placeholder="ISIN oder Ticker"></td>
-    <td data-label="Depot"><input data-f="depot" value="${esc(h.depot)}" placeholder="Trade Republic / ING"></td>
-    <td data-label="Anteile"><input data-f="anteile" value="${h.anteile??''}" inputmode="decimal" placeholder="Anteile" style="width:90px"></td>
-    <td data-label="Einstand € gesamt"><input data-f="einstand" value="${h.einstand??''}" inputmode="decimal" placeholder="Einstand € gesamt" style="width:110px"></td>
-    <td><button title="Entfernen">✕</button></td>`;
-  tr.querySelector('button').onclick=()=>tr.remove();
-  return tr;
-}
-// Eine Buchung (Kauf oder Verkauf) als Tabellenzeile
-function brow(b={}){
-  const tr=document.createElement('tr');
-  tr.dataset.id=b.id||''; tr.dataset.symbol=b.symbol||''; tr.dataset.origKennung=b.kennung||'';
-  tr.innerHTML=`<td data-label="Datum"><input type="date" data-f="datum" value="${esc(b.datum||'')}" max="${heute()}" title="Leer lassen = Anfangsbestand ohne Datum"></td>
-    <td data-label="Art"><select data-f="art"><option value="kauf">Kauf</option><option value="verkauf" ${b.art==='verkauf'?'selected':''}>Verkauf</option></select></td>
-    <td data-label="Name"><input data-f="name" value="${esc(b.name)}" placeholder="z. B. Vanguard All-World"></td>
-    <td data-label="ISIN / Ticker"><input data-f="kennung" value="${esc(b.kennung)}" list="e-werte" placeholder="ISIN oder Ticker" autocomplete="off"></td>
-    <td data-label="Depot"><input data-f="depot" value="${esc(b.depot)}" list="e-depots" placeholder="Trade Republic / ING"></td>
-    <td data-label="Anteile"><input data-f="anteile" value="${esc(deZahl(b.anteile))}" inputmode="decimal" placeholder="Anteile" style="width:90px"></td>
-    <td data-label="Betrag € gesamt"><input data-f="betrag" value="${esc(deZahl(b.betrag))}" inputmode="decimal" placeholder="inkl. Gebühren" style="width:110px"></td>
-    <td><button title="Buchung löschen">✕</button></td>`;
-  tr.querySelector('button').onclick=()=>tr.remove();
-  // Bekannter Wert: Name und Depot übernehmen
-  const f=n=>tr.querySelector(`[data-f="${n}"]`);
-  f('kennung').addEventListener('change',()=>{
-    const k=f('kennung').value.trim().toUpperCase(), t=original.find(o=>o.kennung.trim().toUpperCase()===k);
-    if(t){ if(!f('name').value) f('name').value=t.name; if(!f('depot').value) f('depot').value=t.depot; }
-  });
-  return tr;
-}
-
-function dialogKopf(){
-  document.getElementById('etbl').classList.toggle('buchungen',BUCHUNGEN);
-  dlg.querySelector('h2').textContent = BUCHUNGEN ? 'Käufe und Verkäufe' : 'Positionen bearbeiten';
-  dlg.querySelector('.hint').innerHTML = BUCHUNGEN
-    ? 'Jede Zeile ist ein Kauf oder Verkauf. Gleicher Wert im selben Depot wird automatisch zu einer Position zusammengefasst. '
-      + '<b>Betrag</b> = gesamter Preis in € inkl. Gebühren (beim Verkauf: was du erhalten hast). Ohne Datum = Anfangsbestand. '
-      + 'Verkaufte Werte bitte nicht löschen, sondern einen Verkauf eintragen – dann bleiben sie im Verlauf und der Gewinn wird berechnet.'
-    : 'Kennung: ISIN (z.&nbsp;B. IE00BK5BQT80) oder Yahoo-Ticker (z.&nbsp;B. SAP.DE). Einstand = gesamter Kaufpreis in € (optional, für Gewinn/Verlust).';
-  document.querySelector('#etbl thead').innerHTML = BUCHUNGEN
-    ? '<tr><th class="l">Datum</th><th class="l">Art</th><th class="l">Name</th><th class="l">ISIN / Ticker</th><th class="l">Depot</th><th class="l">Anteile</th><th class="l">Betrag €</th><th></th></tr>'
-    : '<tr><th class="l">Name</th><th class="l">ISIN / Ticker</th><th class="l">Depot</th><th class="l">Anteile</th><th class="l">Einstand €</th><th></th></tr>';
-  document.getElementById('addrow').textContent = BUCHUNGEN ? '+ Buchung' : '+ Position';
-}
-
-/** Dialog öffnen; `neu` = vorbelegte neue Buchung (z. B. Zukauf aus dem Kursverlauf) */
-async function bearbeiten(neu){
-  try{ original = BUCHUNGEN ? await API.buchungen() : await API.holdings(); }
-  catch(e){ return alert('Laden fehlgeschlagen: '+e.message); }
-  dialogKopf();
-  const tb=document.querySelector('#etbl tbody'); tb.innerHTML='';
-  if(BUCHUNGEN){
-    document.getElementById('e-werte').innerHTML=[...new Map(original.map(o=>[o.kennung,o.name]))]
-      .map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('');
-    document.getElementById('e-depots').innerHTML=[...new Set(original.map(o=>o.depot).filter(Boolean))].map(d=>`<option value="${esc(d)}">`).join('');
-    if(neu) tb.appendChild(brow(neu));
-    original.forEach(b=>tb.appendChild(brow(b)));
-    if(!tb.children.length) tb.appendChild(brow({datum:heute()}));
-  } else (original.length?original:[{}]).forEach(h=>tb.appendChild(erow(h)));
-  dlg.showModal();
-  if(neu) tb.querySelector('[data-f="anteile"]').focus();
-}
-document.getElementById('edit').onclick=()=>bearbeiten();
-document.getElementById('addrow').onclick=()=>{
-  const tb=document.querySelector('#etbl tbody');
-  if(!BUCHUNGEN) return tb.appendChild(erow());
-  const r=brow({datum:heute()}); tb.prepend(r); r.querySelector('[data-f="name"]').focus();
-};
-document.getElementById('cancel').onclick=()=>dlg.close();
-document.getElementById('save').onclick=async()=>{
-  const zeilen=[...document.querySelectorAll('#etbl tbody tr')];
-  try{
-    if(BUCHUNGEN){
-      const items=[];
-      for(const tr of zeilen){
-        const o={}; tr.querySelectorAll('input,select').forEach(i=>o[i.dataset.f]=i.value.trim());
-        if(!o.kennung && !o.anteile && !o.name) continue;                    // leere Zeile
-        const z=`Zeile „${o.name||o.kennung||'ohne Namen'}“`;
-        if(!o.kennung) throw new Error(`${z}: bitte ISIN oder Ticker angeben.`);
-        o.anteile=zahlAus(o.anteile); o.betrag=zahlAus(o.betrag);
-        if(!(o.anteile>0)) throw new Error(`${z}: bitte die Anzahl Anteile angeben (größer als 0).`);
-        if(Number.isNaN(o.betrag) || o.betrag<0) throw new Error(`${z}: der Betrag ist keine gültige Zahl.`);
-        if(o.datum && o.datum>heute()) throw new Error(`${z}: das Datum liegt in der Zukunft.`);
-        if(tr.dataset.id) o.id=tr.dataset.id;
-        if(tr.dataset.symbol && tr.dataset.origKennung===o.kennung) o.symbol=tr.dataset.symbol;  // Symbol nur bei gleicher Kennung behalten
-        items.push(o);
-      }
-      await API.saveBuchungen(items);
-    } else {
-      const items=zeilen.map(tr=>{
-        const o={}; tr.querySelectorAll('input').forEach(i=>o[i.dataset.f]=i.value.trim());
-        if(tr.dataset.symbol && tr.dataset.origId===o.id) o.symbol=tr.dataset.symbol; // Symbol nur behalten, wenn Kennung gleich
-        if(tr.dataset.uid) o.uid=tr.dataset.uid;
-        return o;
-      }).filter(o=>o.id);
-      await API.saveHoldings(items);
-    }
-  }catch(e){ return alert('Speichern fehlgeschlagen: '+e.message); }
-  dlg.close(); load();
-};
-// Zukauf / Verkauf direkt aus dem Kursverlauf einer Position
-function buchungAus(art){
-  const p=data?.positions?.[kIndex]; if(!p) return;
-  kdlg.close();
-  bearbeiten({datum:heute(), art, kennung:p.id, name:p.name, depot:p.depot, symbol:p.symbol});
-}
-document.getElementById('k-kauf').onclick=()=>buchungAus('kauf');
-document.getElementById('k-verkauf').onclick=()=>buchungAus('verkauf');
-
-// ---- Alerts ----
-let rules=[];
-const TYPE_TXT={day_move:'Tagesbewegung ab ±',price_below:'Kurs unter ',price_above:'Kurs über ',pl_below:'Verlust seit Kauf ab −',portfolio_day_move:'Portfolio-Tagesbewegung ab ±'};
-const isPrice=t=>t==='price_below'||t==='price_above';
-function targetName(id){ if(id==='*') return 'alle Positionen'; const p=(data?.positions||[]).find(p=>p.id===id); return p?(p.name||p.id):id; }
-function ruleText(r){
-  const v=isPrice(r.type)? priceFmt(r.value) : num(r.value, r.value%1?1:0)+' %';
-  return r.type==='portfolio_day_move'? `${TYPE_TXT[r.type]}${v}` : `${targetName(r.target)}: ${TYPE_TXT[r.type]}${v}`;
-}
-async function loadAlerts(){
-  try{
-    const a=await API.alerts(); rules=a.rules;
-    document.getElementById('a-rules').innerHTML = rules.length? rules.map((r,i)=>`<div class="rule ${r.enabled?'':'off'}">
-      <input type="checkbox" data-i="${i}" ${r.enabled?'checked':''} title="Aktiv">
-      <span class="txt">${esc(ruleText(r))}</span><button data-del="${i}" title="Löschen">✕</button></div>`).join('')
-      : '<div class="meta">Keine Alerts angelegt.</div>';
-    document.querySelectorAll('#a-rules input').forEach(c=>c.onchange=()=>{rules[c.dataset.i].enabled=c.checked; saveRules();});
-    document.querySelectorAll('#a-rules [data-del]').forEach(b=>b.onclick=()=>{rules.splice(b.dataset.del,1); saveRules();});
-    document.getElementById('a-log').innerHTML = a.log.length? a.log.map(e=>`<div class="e"><b>${esc(e.title)}</b>${esc(e.message)}
-      <div class="s">${new Date(e.time*1000).toLocaleString('de-DE')}</div></div>`).join('') : '<div class="meta">Noch nichts ausgelöst.</div>';
-  }catch(e){ console.warn('Alerts:', e); }
-}
-async function saveRules(){
-  try{ await API.saveRules(rules); await API.check(); }catch(e){ alert('Speichern fehlgeschlagen: '+e.message); }
-  loadAlerts();
-}
-function fillTargets(){
-  const t=document.getElementById('a-type').value, sel=document.getElementById('a-target');
-  const cur=sel.value, all=!isPrice(t);
-  sel.style.display = t==='portfolio_day_move'?'none':'';
-  sel.innerHTML=(all?'<option value="*">Alle Positionen</option>':'')+(data?.positions||[]).map(p=>`<option value="${esc(p.id)}">${esc(p.name||p.id)}</option>`).join('');
-  if([...sel.options].some(o=>o.value===cur)) sel.value=cur;
-  document.getElementById('a-unit').textContent = isPrice(t)?'€':'%';
-}
-document.getElementById('a-type').onchange=fillTargets;
-document.getElementById('a-form').onsubmit=e=>{
-  e.preventDefault();
-  const type=document.getElementById('a-type').value;
-  const value=parseFloat(document.getElementById('a-value').value.replace(',','.'));
-  if(!(value>0)) return alert('Bitte einen positiven Wert eingeben.');
-  rules.push({type,target:type==='portfolio_day_move'?'*':document.getElementById('a-target').value,value,enabled:true});
-  document.getElementById('a-value').value=''; saveRules();
-};
-document.getElementById('a-test').onclick=async()=>{
-  try{ const r=await API.test(); if(r && r.push===false) alert('Auf dem Server sind noch keine Push-Schlüssel hinterlegt.'); }
-  catch(e){ alert('Test fehlgeschlagen: '+e.message); }
-};
-
-// ---- Push-Mitteilungen (nur Supabase) ----
+// ---- Push-Mitteilungen ----
 async function pushAnzeigen(){
-  if(API.modus!=='supabase') return;
   const st=await pushStatus().catch(()=>'nicht verfügbar');
   document.getElementById('p-status').textContent=st;
   document.getElementById('p-an').style.display = st==='aus'?'':'none';
@@ -1073,50 +416,52 @@ async function pushAnzeigen(){
 }
 document.getElementById('p-an').onclick=async()=>{ try{ await pushAktivieren(); }catch(e){ alert(e.message); } pushAnzeigen(); };
 document.getElementById('p-aus').onclick=async()=>{ try{ await pushAbmelden(); }catch(e){ alert(e.message); } pushAnzeigen(); };
+document.getElementById('p-test').onclick=async()=>{
+  try{ const r=await API.test(); if(r && r.push===false) alert('Auf dem Server sind noch keine Push-Schlüssel hinterlegt.'); }
+  catch(e){ alert('Test fehlgeschlagen: '+e.message); }
+};
 
-// ---- Einstellungen (Alerts einrichten) ----
+// ---- Einstellungen ----
 const edlg=document.getElementById('edlg');
-const einstOeffnen=()=>{ fillTargets(); pushAnzeigen(); edlg.showModal(); };
-document.getElementById('einst').onclick=einstOeffnen;
-document.getElementById('einst-alerts').onclick=einstOeffnen;
+document.getElementById('einst').onclick=()=>{ pushAnzeigen(); edlg.showModal(); };
 document.getElementById('e-zu').onclick=()=>edlg.close();
 edlg.addEventListener('click',e=>{ if(e.target===edlg) edlg.close(); });
 
-document.getElementById('refresh').onclick=load;
-const _render=render; render=function(){_render(); fillTargets(); loadAlerts(); if(kdlg.open) renderVerlauf();};
-
-// ---- Start: lokal sofort laden, mit Supabase erst nach der Anmeldung ----
-let timer=null;
-function starten(){ if(timer) return; load(); pushAnzeigen(); timer=setInterval(load,60000); }
-function stoppen(){ clearInterval(timer); timer=null; }
-
-if(API.modus==='supabase'){
-  document.body.classList.add('supabase');
-  const zeige=(session)=>{ document.body.classList.toggle('abgemeldet', !session); session? starten() : stoppen(); };
-  sb.auth.getSession().then(({data:{session}})=>{
-    // Ohne Netz trotzdem den letzten Stand zeigen, wenn hier schon einmal jemand angemeldet war
-    zeige(session || (!navigator.onLine && localGet(STAND) ? {offline:true} : null));
-  });
-  sb.auth.onAuthStateChange((_ereignis, session)=>zeige(session));
-  document.getElementById('login-form').onsubmit=async e=>{
-    e.preventDefault();
-    const err=document.getElementById('l-err'); err.textContent='';
-    const { error } = await sb.auth.signInWithPassword({ email:document.getElementById('l-mail').value.trim(),
-      password:document.getElementById('l-pass').value });
-    if(error) err.textContent = error.message==='Invalid login credentials' ? 'E-Mail oder Passwort falsch.' : error.message;
-    else document.getElementById('l-pass').value='';
-  };
-  document.getElementById('logout').onclick=async()=>{
-    if(!confirm('Abmelden? Push-Mitteilungen auf diesem Gerät werden dabei ausgeschaltet.')) return;
-    try{ await pushAbmelden(); }catch(e){}
-    try{ localStorage.removeItem(STAND); }catch(e){}
-    await sb.auth.signOut();
-  };
-} else {
-  starten();
-}
+// ---- Anmeldung ----
+const zeige=session=>document.body.classList.toggle('abgemeldet', !session);
+sb.auth.getSession().then(({data:{session}})=>{
+  // Ohne Netz trotzdem den letzten Stand zeigen, wenn hier schon einmal jemand angemeldet war
+  zeige(session || (!navigator.onLine && localGet('botStand')));
+});
+sb.auth.onAuthStateChange((_ereignis, session)=>zeige(session));
+document.getElementById('login-form').onsubmit=async e=>{
+  e.preventDefault();
+  const err=document.getElementById('l-err'); err.textContent='';
+  const { error } = await sb.auth.signInWithPassword({ email:document.getElementById('l-mail').value.trim(),
+    password:document.getElementById('l-pass').value });
+  if(error) err.textContent = error.message==='Invalid login credentials' ? 'E-Mail oder Passwort falsch.' : error.message;
+  else document.getElementById('l-pass').value='';
+};
+document.getElementById('logout').onclick=async()=>{
+  if(!confirm('Abmelden? Push-Mitteilungen auf diesem Gerät werden dabei ausgeschaltet.')) return;
+  try{ await pushAbmelden(); }catch(e){}
+  try{ localStorage.removeItem('dd.botStand'); }catch(e){}
+  await sb.auth.signOut();
+};
 </script>
 <script src="automat.js"></script>
 <script src="spiel.js"></script>
+<script>
+// ---- Ansicht umschalten: Automat (Start) oder Spieldepot ----
+function ansicht(v){
+  document.body.classList.toggle('v-bot', v==='bot');
+  document.body.classList.toggle('v-spiel', v==='spiel');
+  document.querySelectorAll('.ansicht button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  localSet('ansicht', v);
+  v==='spiel' ? window.spielZeigen() : window.automatZeigen();
+}
+document.querySelectorAll('.ansicht button').forEach(b=>b.onclick=()=>ansicht(b.dataset.v));
+ansicht(localGet('ansicht')==='spiel' ? 'spiel' : 'bot');
+</script>
 </body>
 </html>

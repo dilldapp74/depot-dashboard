@@ -1,4 +1,4 @@
--- Depot-Dashboard – Handelsautomat (Bot-Spieldepot), Ergänzung zu spieldepot.sql
+-- Handelsautomat – Handelsautomat (Bot-Spieldepot), Ergänzung zu spieldepot.sql
 -- Wiederholbar. Der Automat läuft in der Edge Function "depot" (Cron); er rechnet mit handel.ts und
 -- speichert jede Order samt Steuerstand über bot_buchen() – in einem Schritt, mit gesperrter Depot-Zeile.
 

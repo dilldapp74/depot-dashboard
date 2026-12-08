@@ -1,7 +1,7 @@
 {
-  "name": "Depot-Dashboard",
-  "short_name": "Depot",
-  "description": "Alle Depots im Blick – Live-Kurse, Gewinn/Verlust und Alerts",
+  "name": "Handelsautomat",
+  "short_name": "Automat",
+  "description": "Handelsautomat mit Spielgeld – Positionen, Entscheidungen und Verlauf",
   "lang": "de",
   "id": "/depot-dashboard/",
   "start_url": "./",

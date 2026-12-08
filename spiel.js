@@ -1,27 +1,18 @@
-// Spieldepot (Paper-Trading) – nur in der Online-Fassung mit Supabase.
+// Spieldepot (Paper-Trading) – Nebenschauplatz zum Ausprobieren von Regeln.
 // Orders, Status und Backtest rechnet die Edge Function "depot"; hier wird nur angezeigt und eingegeben.
 // Nutzt die Hilfsfunktionen aus index.html (eur, pct, signed, cls, qty, priceFmt, esc, css, localGet/localSet).
 
 (function () {
-  if (API.modus !== 'supabase') return;
   const $ = id => document.getElementById(id);
   let sim = null, simDepot = localGet('simDepot') || null, simChart = null, btChart = null, simTimer = null;
 
-  // ---------- Ansicht umschalten: Mein Depot / Spieldepot / Automat ----------
-  function ansicht(v) {
-    document.body.classList.toggle('v-spiel', v === 'spiel');
-    document.body.classList.toggle('v-bot', v === 'bot');
-    if (v === 'bot') window.automatZeigen?.();
-    document.querySelectorAll('.ansicht button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-    localSet('ansicht', v);
-    if (v === 'spiel') {
-      simLaden();
-      if (!simTimer) simTimer = setInterval(() => {
-        if (document.body.classList.contains('v-spiel') && !document.body.classList.contains('abgemeldet')) simLaden();
-      }, 60000);
-    }
-  }
-  document.querySelectorAll('.ansicht button').forEach(b => b.onclick = () => ansicht(b.dataset.v));
+  // aufgerufen, wenn der Reiter „Spieldepot“ gewählt wird (index.html)
+  window.spielZeigen = () => {
+    simLaden();
+    if (!simTimer) simTimer = setInterval(() => {
+      if (document.body.classList.contains('v-spiel') && !document.body.classList.contains('abgemeldet')) simLaden();
+    }, 60000);
+  };
   $('refresh').addEventListener('click', () => { if (document.body.classList.contains('v-spiel')) simLaden(); });
 
   // ---------- Laden und Zeichnen ----------
@@ -71,11 +62,8 @@
 
     regelnZeichnen();
     kurvenZeichnen();
-    // Vorschläge für das Kennungsfeld: echte Positionen und Spieldepot-Positionen
-    const vorschlaege = new Map();
-    (typeof data !== 'undefined' && data?.positions || []).forEach(p => vorschlaege.set(p.symbol || p.id, p.name));
-    sim.positionen.forEach(p => vorschlaege.set(p.kennung, p.name));
-    $('s-liste').innerHTML = [...vorschlaege].map(([k, n]) => `<option value="${esc(k)}">${esc(n || '')}</option>`).join('');
+    // Vorschläge für das Kennungsfeld: Positionen des Spieldepots
+    $('s-liste').innerHTML = sim.positionen.map(p => `<option value="${esc(p.kennung)}">${esc(p.name || '')}</option>`).join('');
   }
 
   function kurvenZeichnen() {
@@ -241,5 +229,4 @@
 
   // ---------- Start ----------
   sb.auth.onAuthStateChange((_e, session) => { if (session && document.body.classList.contains('v-spiel')) setTimeout(simLaden, 0); });
-  ansicht(['spiel', 'bot'].includes(localGet('ansicht')) ? localGet('ansicht') : 'echt');
 })();
